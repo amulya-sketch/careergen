@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CareerGen | Career Guidance</title>
+    <!-- Modern Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="logo">
+            <span class="gradient-text">CareerGen</span>
+        </div>
+        <div class="search-container">
+            <input type="text" id="searchInput" placeholder="Search careers...">
+            <button id="searchBtn">🔍</button>
+        </div>
+        <div class="nav-links">
+            <a href="#home">Home</a>
+            <a href="#contact">Contact</a>
+            <button id="signupBtn" class="btn-primary">Sign Up</button>
+            <button id="loginBtn" class="btn-primary">Login</button>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="hero" id="home">
+        <div class="hero-content">
+            <h1>Discover Your <span class="gradient-text">Dream Career</span></h1>
+            <p>Explore curated roadmaps, resources, and step-by-step guides for top tech and non-tech fields. Designed for B.Tech students and beyond.</p>
+            <a href="#careers" class="btn-large">Explore Paths</a>
+        </div>
+        <div class="hero-shapes">
+            <div class="shape shape-1"></div>
+            <div class="shape shape-2"></div>
+        </div>
+    </header>
+
+    <!-- Roadmap & Resources Modal / Overlay -->
+    <div class="roadmap-overlay" id="roadmapOverlay">
+        <div class="roadmap-modal">
+            <button class="close-modal" id="closeRoadmap">✕</button>
+            <h2 id="modalTitle" class="gradient-text">Career Roadmap</h2>
+            <div id="modalDescription" class="modal-description" style="margin-bottom: 25px; font-size: 1.1rem; line-height: 1.6; color: var(--text-secondary); background: rgba(0,0,0,0.3); padding: 15px; border-radius: 8px; border: 1px solid var(--glass-border);"></div>
+            
+            <div class="modal-content-grid">
+                <!-- Roadmap Steps -->
+                <div class="roadmap-steps-container">
+                    <h3>Step-by-Step Guide</h3>
+                    <div class="timeline" id="roadmapTimeline">
+                        <!-- Timeline steps injected via JS -->
+                    </div>
+                </div>
+                
+                <!-- Resources -->
+                <div class="resources-container">
+                    <h3>Key Resources</h3>
+                    <ul class="resources-list" id="resourcesList">
+                        <!-- Resources injected via JS -->
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Login Modal -->
+    <div class="login-overlay" id="loginOverlay">
+        <div class="login-modal form-glass">
+            <button class="close-modal" id="closeLogin">✕</button>
+            <h2 class="gradient-text">Welcome Back</h2>
+            <form id="loginForm">
+                <div class="form-group">
+                    <label>Username</label>
+                    <input type="text" id="loginUser" required>
+                </div>
+                <div class="form-group">
+                    <label>Password</label>
+                    <input type="password" id="loginPass" required>
+                </div>
+                <button type="submit" class="btn-primary w-100">Sign In</button>
+            </form>
+            <p id="loginMessage" class="form-message"></p>
+        </div>
+    </div>
+
+    <!-- Signup Modal -->
+    <div class="signup-overlay" id="signupOverlay">
+        <div class="signup-modal form-glass">
+            <button class="close-modal" id="closeSignup">✕</button>
+            <h2 class="gradient-text">Create Account</h2>
+            <form id="signupForm">
+                <div class="form-group">
+                    <label>Username</label>
+                    <input type="text" id="signupUser" required>
+                </div>
+                <div class="form-group">
+                    <label>Email</label>
+                    <input type="email" id="signupEmail" required>
+                </div>
+                <div class="form-group">
+                    <label>Password</label>
+                    <input type="password" id="signupPass" required>
+                </div>
+                <button type="submit" class="btn-primary w-100">Sign Up</button>
+            </form>
+            <p id="signupMessage" class="form-message"></p>
+        </div>
+    </div>
+
+    <!-- Contact Section -->
+    <section class="contact-section" id="contact">
+        <div class="section-header">
+            <h2>Get In <span class="gradient-text">Touch</span></h2>
+            <p>Have questions or need personal guidance? Reach out to us.</p>
+        </div>
+        <div class="contact-form-container form-glass">
+            <form id="contactForm">
+                <div class="form-group">
+                    <label>Name</label>
+                    <input type="text" id="contactName" required>
+                </div>
+                <div class="form-group">
+                    <label>Email</label>
+                    <input type="email" id="contactEmail" required>
+                </div>
+                <div class="form-group">
+                    <label>Message</label>
+                    <textarea id="contactMessage" rows="5" required></textarea>
+                </div>
+                <button type="submit" class="btn-primary w-100">Send Message</button>
+                <div id="contactFeedback" class="form-message"></div>
+            </form>
+        </div>
+    </section>
+
+    <!-- Dashboard (hidden until login) -->
+    <section class="dashboard-section" id="dashboardSection" style="display:none;">
+        <div class="section-header">
+            <h2>Your <span class="gradient-text">Dashboard</span></h2>
+            <p>Track your saved careers and progress.</p>
+        </div>
+        <div class="dashboard-content">
+            <div class="dashboard-card">
+                <h3>📌 Saved Careers</h3>
+                <ul id="savedCareersList">
+                    <li class="empty-state">No saved careers yet. Browse careers and save them!</li>
+                </ul>
+            </div>
+            <div class="dashboard-card">
+                <h3>✅ Completed Steps</h3>
+                <ul id="completedStepsList">
+                    <li class="empty-state">No progress yet. Start exploring roadmaps!</li>
+                </ul>
+            </div>
+            <div class="dashboard-card">
+                <h3>🔥 Recommended for You</h3>
+                <ul id="recommendedList">
+                    <li class="empty-state">Save some careers to get personalized recommendations.</li>
+                </ul>
+            </div>
+        </div>
+        <div class="dashboard-careers">
+            <div class="section-header">
+                <h2>Career <span class="gradient-text">Categories</span></h2>
+                <p>Select a field to view step-by-step roadmaps and essential resources.</p>
+            </div>
+            <div class="categories-grid" id="categoriesGrid">
+                <!-- Categories will be injected here via JS -->
+            </div>
+        </div>
+        <div style="text-align:center; margin-top: 30px;">
+            <button id="logoutBtn" class="btn-primary">Logout</button>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2026 CareerGen Career Guidance. B.Tech Mini Project.</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
